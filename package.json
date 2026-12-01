@@ -1,0 +1,11 @@
+{
+  "name": "rishin-fitness-portal",
+  "version": "1.0.0",
+  "description": "FitCore AI Pro & Web Portal Suite",
+  "main": "diet-planner/index.html",
+  "scripts": {
+    "start": "serve diet-planner"
+  },
+  "author": "RISHIN",
+  "license": "MIT"
+}

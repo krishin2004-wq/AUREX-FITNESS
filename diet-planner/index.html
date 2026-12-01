@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCore AI Pro - Scientific Gym Diet & Hypertrophy Planner</title>
+    
+    <!-- Google Fonts: Inter, JetBrains Mono, and Global Indian / International Scripts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Modern Glassmorphism Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <div class="brand-title">FitCore <span>AI</span> <span class="brand-badge" id="brandBadge">C++ & JS Engine</span></div>
+                </div>
+            </a>
+
+            <!-- Right Actions: Multi-Language Selector & Theme Toggle -->
+            <div class="nav-actions">
+                <div class="lang-selector-wrapper">
+                    <i class="fa-solid fa-globe globe-icon"></i>
+                    <select id="languageSelect" class="lang-select" aria-label="Select Language">
+                        <optgroup label="🌟 Malayalam & Indian Languages">
+                            <option value="ml" selected>മലയാളം (Malayalam)</option>
+                            <option value="en">English (Global Default)</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="ta">தமிழ் (Tamil)</option>
+                        </optgroup>
+                        <optgroup label="🌍 Global International Languages">
+                            <option value="ar">العربية (Arabic)</option>
+                            <option value="es">Español (Spanish)</option>
+                            <option value="fr">Français (French)</option>
+                            <option value="de">Deutsch (German)</option>
+                            <option value="ru">Русский (Russian)</option>
+                            <option value="ja">日本語 (Japanese)</option>
+                            <option value="zh">简体中文 (Chinese)</option>
+                            <option value="pt">Português (Portuguese)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-icon" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge" id="heroBadge">
+                <i class="fa-solid fa-microchip"></i> Scientific Diet & Hypertrophy Planner
+            </div>
+            <h1 id="heroTitle">Precision Diet & Strength Plan Tailored for You</h1>
+            <p id="heroSub">
+                Scientifically compute daily calories, macro ratios, hydration targets, optimal workout duration, nutrient timing, and progressive overload benchmarks based on your height, weight, sleep, and lifestyle.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE GRID -->
+    <main class="container">
+        <div class="app-grid">
+            
+            <!-- LEFT COLUMN: Input Parameters Form (Sticky Aside) -->
+            <aside>
+                <div class="glass-panel form-card">
+                    <h3 class="card-title" id="calcCardTitle">
+                        <i class="fa-solid fa-sliders"></i> Enter Body Metrics
+                    </h3>
+
+                    <form id="dietForm">
+                        <!-- Gender Selection -->
+                        <div class="form-group">
+                            <label class="form-label" id="labelGender">Gender</label>
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <input type="radio" id="genderMale" name="gender" value="male" checked>
+                                    <label class="toggle-label" for="genderMale" id="labelGenderMale">
+                                        <i class="fa-solid fa-mars"></i> Male
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <input type="radio" id="genderFemale" name="gender" value="female">
+                                    <label class="toggle-label" for="genderFemale" id="labelGenderFemale">
+                                        <i class="fa-solid fa-venus"></i> Female
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weight & Height Inputs -->
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label class="form-label" for="inputWeight" id="labelWeight">
+                                    Weight <span class="sub">kg</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="inputWeight" class="form-control" min="30" max="250" step="0.5" value="72" required>
+                                    <span class="input-unit">KG</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="inputHeight" id="labelHeight">
+                                    Height <span class="sub">cm</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="inputHeight" class="form-control" min="100" max="250" step="1" value="175" required>
+                                    <span class="input-unit">CM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Age & Target Weight Inputs -->
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label class="form-label" for="inputAge" id="labelAge">
+                                    Age <span class="sub">Years</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="inputAge" class="form-control" min="12" max="100" value="24" required>
+                                    <span class="input-unit" id="unitAge">YRS</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="inputTargetWeight" id="labelTargetWeight">
+                                    Target Weight <span class="sub">kg</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="inputTargetWeight" class="form-control" min="30" max="250" step="0.5" value="76">
+                                    <span class="input-unit">KG</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fitness Goal Selection -->
+                        <div class="form-group">
+                            <label class="form-label" id="labelGoal">Fitness Goal</label>
+                            <div class="toggle-group cols-3">
+                                <div class="toggle-item">
+                                    <input type="radio" id="goalGain" name="goal" value="gain" checked>
+                                    <label class="toggle-label" for="goalGain" id="labelGoalGain">
+                                        <i class="fa-solid fa-arrow-trend-up"></i> Muscle Gain
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <input type="radio" id="goalMaintain" name="goal" value="maintain">
+                                    <label class="toggle-label" for="goalMaintain" id="labelGoalMaintain">
+                                        <i class="fa-solid fa-arrows-left-right"></i> Maintain
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <input type="radio" id="goalLoss" name="goal" value="loss">
+                                    <label class="toggle-label" for="goalLoss" id="labelGoalLoss">
+                                        <i class="fa-solid fa-arrow-trend-down"></i> Fat Loss
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Physical Activity Level Dropdown -->
+                        <div class="form-group">
+                            <label class="form-label" for="selectActivity" id="labelActivity">Physical Activity Level</label>
+                            <select id="selectActivity" class="form-control">
+                                <option value="sedentary">Sedentary (Desk Job / Little Exercise - 1.2x)</option>
+                                <option value="light">Lightly Active (1-3 days/week - 1.375x)</option>
+                                <option value="moderate" selected>Moderately Active (3-5 days gym - 1.55x)</option>
+                                <option value="veryActive">Very Active (6-7 days hard training - 1.725x)</option>
+                                <option value="athlete">Elite Athlete / Heavy Physical Labor (1.9x)</option>
+                            </select>
+                        </div>
+
+                        <!-- Dietary Preference Dropdown -->
+                        <div class="form-group">
+                            <label class="form-label" for="selectDiet" id="labelDiet">Dietary Preference</label>
+                            <select id="selectDiet" class="form-control">
+                                <option value="nonVeg" selected>Non-Veg (Fish, Chicken, Eggs, Rice)</option>
+                                <option value="vegetarian">Vegetarian (Paneer, Soya, Pulses, Dal)</option>
+                            </select>
+                        </div>
+
+                        <!-- Body Inspection & Somatotype -->
+                        <div class="form-group">
+                            <label class="form-label" for="selectBodyType" id="labelBodyType">
+                                <i class="fa-solid fa-person-rays" style="color: var(--accent-orange);"></i> Body Shape & Fat Inspection
+                            </label>
+                            <select id="selectBodyType" class="form-control">
+                                <option value="skinnyFat" selected>സ്കിന്നി ഫാറ്റ് (Skinny Fat - മെലിഞ്ഞ കൈകാലുകൾ & ചാടിയ അടിവയർ)</option>
+                                <option value="potBelly">വയർ ചാടിയ ശരീരം (Visceral Belly / ആന്തരിക കൊഴുപ്പ്)</option>
+                                <option value="sideFat">സൈഡ് ഫാറ്റ് / ലവ് ഹാൻഡിൽസ് (Love Handles & Lower Back)</option>
+                                <option value="skinny">മെലിഞ്ഞ ശരീരം (Skinny / Ectomorph Hardgainer)</option>
+                                <option value="overweight">അമിതഭാരം / കൂടിയ കൊഴുപ്പ് (Endomorph / Overweight)</option>
+                                <option value="athletic">മസ്കുലർ / അത്‌ലറ്റിക് ലീൻ (Mesomorph / Athletic Lean)</option>
+                            </select>
+                        </div>
+
+                        <!-- Specific Problem Focus Areas -->
+                        <div class="form-group">
+                            <label class="form-label" id="labelProblemAreas">Specific Concern Areas (Check All That Apply)</label>
+                            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); background: var(--bg-card-alt); padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" name="problemArea" value="Lower Belly Fat" checked>
+                                    <span>അടിവയർ / ചാടിയ വയർ (Lower Belly Fat)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" name="problemArea" value="Love Handles" checked>
+                                    <span>സൈഡ് ഫാറ്റ് / ഇടുപ്പ് (Love Handles & Flanks)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" name="problemArea" value="Chest Fat">
+                                    <span>നെഞ്ചിലെ കൊഴുപ്പ് (Chest Fat / Gynecomastia)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" name="problemArea" value="Thin Limbs">
+                                    <span>മെലിഞ്ഞ കൈകാലുകൾ (Thin Arms & Legs)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sleep Assessment Inputs -->
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label class="form-label" for="selectSleepHours" id="labelSleepHours">
+                                    Sleep Duration <span class="sub">Daily</span>
+                                </label>
+                                <select id="selectSleepHours" class="form-control">
+                                    <option value="5.5">&lt; 6 Hours (Deficit)</option>
+                                    <option value="6.5">6 - 7 Hours</option>
+                                    <option value="7.5" selected>7 - 8 Hours (Ideal)</option>
+                                    <option value="8.5">8+ Hours (Deep)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="selectSleepQuality" id="labelSleepQuality">
+                                    Sleep Quality
+                                </label>
+                                <select id="selectSleepQuality" class="form-control">
+                                    <option value="fresh" selected>Fresh & Energetic</option>
+                                    <option value="normal">Normal / Moderate</option>
+                                    <option value="tired">Tired / High Stress</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Work / Occupation Type -->
+                        <div class="form-group">
+                            <label class="form-label" for="selectWorkType" id="labelWorkType">Work / Occupation Nature</label>
+                            <select id="selectWorkType" class="form-control">
+                                <option value="desk" selected>Desk Job / Sitting (Low Physical Strain)</option>
+                                <option value="standing">Active Standing / Frequent Walking</option>
+                                <option value="labor">Heavy Physical Labor / High Daily Fatigue</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit / Calculate Button -->
+                        <button type="submit" class="btn-calc" id="btnCalculate">
+                            <i class="fa-solid fa-bolt"></i> Generate Diet & Workout Plan
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: Scientific Output Dashboard -->
+            <section class="results-container">
+
+                <!-- 1. Key Metrics Cards Row -->
+                <div class="metrics-row">
+                    <!-- Target Daily Calories -->
+                    <div class="metric-card" style="--card-color: var(--primary);">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleTargetCal">Target Daily Calories</span>
+                            <i class="fa-solid fa-fire-flame-curved metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valTargetCal">2,850 <span class="metric-unit">kcal/day</span></div>
+                        <div class="metric-sub" id="subTargetCal">+400 kcal Surplus (Lean Bulking)</div>
+                    </div>
+
+                    <!-- Target Days to Goal / Maintenance Timeline -->
+                    <div class="metric-card" style="--card-color: #8b5cf6;">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleDaysToGoal">Estimated Days to Goal</span>
+                            <i class="fa-solid fa-hourglass-half metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valDaysToGoal">65 <span class="metric-unit">Days</span></div>
+                        <div class="metric-sub" id="subDaysToGoal">Estimated Hypertrophy Target</div>
+                    </div>
+
+                    <!-- BMR (Basal Metabolic Rate) -->
+                    <div class="metric-card" style="--card-color: var(--accent-orange);">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleBmr">Base Burn (BMR)</span>
+                            <i class="fa-solid fa-heart-pulse metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valBmr">1,680 <span class="metric-unit">kcal</span></div>
+                        <div class="metric-sub" id="subBmr">Mifflin-St Jeor Base Rate</div>
+                    </div>
+
+                    <!-- TDEE (Total Daily Energy Expenditure) -->
+                    <div class="metric-card" style="--card-color: var(--accent-cyan);">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleTdee">Maintenance (TDEE)</span>
+                            <i class="fa-solid fa-scale-balanced metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valTdee">2,450 <span class="metric-unit">kcal</span></div>
+                        <div class="metric-sub" id="subTdee">Daily Maintenance Burn</div>
+                    </div>
+
+                    <!-- BMI & Health Category -->
+                    <div class="metric-card" style="--card-color: var(--accent-purple);">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleBmi">Body Mass (BMI)</span>
+                            <i class="fa-solid fa-chart-simple metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valBmi">23.5</div>
+                        <div class="metric-sub" id="subBmi">Healthy / Normal Weight</div>
+                    </div>
+
+                    <!-- Ideal Weight Range -->
+                    <div class="metric-card" style="--card-color: #38bdf8;">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleIdealWeight">Ideal Weight Range</span>
+                            <i class="fa-solid fa-bullseye metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valIdealWeight">56.7 - 76.3 <span class="metric-unit">kg</span></div>
+                        <div class="metric-sub" id="subIdealWeight">Healthy BMI 18.5 - 24.9</div>
+                    </div>
+
+                    <!-- Daily Hydration Requirement -->
+                    <div class="metric-card" style="--card-color: var(--accent-cyan);">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleWater">Daily Hydration Target</span>
+                            <i class="fa-solid fa-droplet metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valWater">3.3 <span class="metric-unit">Liters</span></div>
+                        <div class="metric-sub" id="subWater">13 glasses (250ml each)</div>
+                    </div>
+
+                    <!-- Optimal Workout Duration -->
+                    <div class="metric-card" style="--card-color: #ec4899;">
+                        <div class="metric-header">
+                            <span class="metric-title" id="titleWorkout">Optimal Workout Length</span>
+                            <i class="fa-solid fa-stopwatch metric-icon"></i>
+                        </div>
+                        <div class="metric-value" id="valWorkout">50 - 60 <span class="metric-unit">mins</span></div>
+                        <div class="metric-sub" id="subWorkout">6 days per week (Sun Rest)</div>
+                    </div>
+                </div>
+
+                <!-- 2. Macronutrient Distribution Card -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleMacros">
+                        <i class="fa-solid fa-chart-pie"></i> Target Macronutrient Distribution
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subMacros">
+                        Calibrated for muscle protein synthesis, energetic glycogen fuel, and optimal endocrine function:
+                    </p>
+
+                    <div class="macros-grid">
+                        <div class="macro-box protein">
+                            <div class="macro-name">
+                                <span id="labelProtein">🥩 Protein</span>
+                                <span style="color: var(--accent-orange);">4 kcal/g</span>
+                            </div>
+                            <div class="macro-grams" id="valProteinG">144g</div>
+                            <div class="macro-calories" id="valProteinCal">576 kcal (20%)</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barProtein" style="width: 20%; background: var(--accent-orange);"></div>
+                            </div>
+                        </div>
+
+                        <div class="macro-box carbs">
+                            <div class="macro-name">
+                                <span id="labelCarbs">🍚 Carbohydrates</span>
+                                <span style="color: var(--accent-cyan);">4 kcal/g</span>
+                            </div>
+                            <div class="macro-grams" id="valCarbsG">388g</div>
+                            <div class="macro-calories" id="valCarbsCal">1,552 kcal (55%)</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barCarbs" style="width: 55%; background: var(--accent-cyan);"></div>
+                            </div>
+                        </div>
+
+                        <div class="macro-box fats">
+                            <div class="macro-name">
+                                <span id="labelFats">🥑 Healthy Fats</span>
+                                <span style="color: var(--accent-purple);">9 kcal/g</span>
+                            </div>
+                            <div class="macro-grams" id="valFatsG">79g</div>
+                            <div class="macro-calories" id="valFatsCal">711 kcal (25%)</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="barFats" style="width: 25%; background: var(--accent-purple);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.5 Dedicated Section: Body Shape, Belly & Problem Area Diagnostic -->
+                <div class="glass-panel macros-card" style="border: 1px solid rgba(245, 158, 11, 0.35); box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);">
+                    <h3 class="card-title" id="titleBodyDiagnosticSection" style="color: var(--accent-orange);">
+                        <i class="fa-solid fa-person-rays" style="color: var(--accent-orange);"></i> ശരീര ഘടന വിശകലനവും പരിഹാര ഡയറ്റും (Body Composition Diagnostic)
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subBodyDiagnosticSection">
+                        വയർ ചാടിയിട്ടുണ്ടോ, സ്കിന്നി ഫാറ്റ് ആണോ, സൈഡ് ഫാറ്റ് ഉണ്ടോ എന്ന് തിരിച്ചറിഞ്ഞ് അതിനുള്ള പ്രത്യേക ഭക്ഷണക്രമവും വ്യായാമ പരിഹാരങ്ങളും.
+                    </p>
+                    <div id="bodyInspectionContainer">
+                        <!-- Populated dynamically by BodyInspection.js -->
+                    </div>
+                </div>
+
+                <!-- 3. Dedicated Section: Foods to Eat vs Foods to Strictly Avoid -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleFoodSection">
+                        <i class="fa-solid fa-plate-wheat" style="color: var(--primary);"></i> Daily Nutrition Protocol: Foods to Eat vs Strictly Avoid
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subFoodSection">
+                        Customized scientific food recommendations to accelerate results and prevent chronic inflammation.
+                    </p>
+                    <div class="foods-comparison-grid" id="foodGuidelinesContainer">
+                        <!-- Populated dynamically by FoodGuidelines.js -->
+                    </div>
+                </div>
+
+                <!-- 4. Dedicated Section: Sleep & Work Lifestyle Recovery Assessment -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleLifestyleSection">
+                        <i class="fa-solid fa-bed" style="color: var(--accent-purple);"></i> Sleep & Work Lifestyle Recovery Assessment
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subLifestyleSection">
+                        How your daily sleep duration and job ergonomics directly impact your muscle repair, cortisol, and workout capacity.
+                    </p>
+                    <div id="lifestyleContainer">
+                        <!-- Populated dynamically by SleepWorkAssessment.js -->
+                    </div>
+                </div>
+
+                <!-- 5. Workout & Meal Timing Protocol Card -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleTiming">
+                        <i class="fa-solid fa-clock"></i> Workout & Nutrient Timing Windows
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="workoutReasonText">
+                        Training for more than 70 minutes causes cortisol (stress hormone) spikes, triggering muscle catabolism (muscle loss). Keeping high intensity within 45-60 minutes is the optimal scientific sweet spot.
+                    </p>
+
+                    <div class="timing-grid">
+                        <div class="timing-step">
+                            <div>
+                                <span class="step-badge badge-pre" id="badgePre"><i class="fa-solid fa-bell"></i> Pre-Workout (45 - 60 min before)</span>
+                                <h4 class="timing-title" id="timingPreTitle">45 - 60 Minutes Before Gym</h4>
+                                <p class="timing-desc" id="timingPreDesc">
+                                    Easily digestible complex carbs + light protein (e.g., 1 banana + peanut butter toast or black coffee + rolled oats). Avoid heavy fat and high fiber to prevent sluggish digestion.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timing-step">
+                            <div>
+                                <span class="step-badge badge-intra" id="badgeIntra"><i class="fa-solid fa-bottle-water"></i> Intra-Workout (During Session)</span>
+                                <h4 class="timing-title" id="timingIntraTitle">During Workout Session</h4>
+                                <p class="timing-desc" id="timingIntraDesc">
+                                    Sip 150-200ml water every 15 minutes. For intense sweating, add a pinch of Himalayan pink salt and lemon to maintain sodium/potassium electrolyte balance and prevent muscle cramps.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timing-step">
+                            <div>
+                                <span class="step-badge badge-post" id="badgePost"><i class="fa-solid fa-trophy"></i> Post-Workout (Within 30-45 min)</span>
+                                <h4 class="timing-title" id="timingPostTitle">Within 30 - 45 Minutes (Anabolic Window)</h4>
+                                <p class="timing-desc" id="timingPostDesc">
+                                    Crucial muscle repair window! Consume 25-35g fast-absorbing bioavailable protein (Whey Protein / 4 egg whites / paneer/soya) alongside quick carbs (sweet potato / banana / rice kanji) to replenish glycogen and halt breakdown.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Muscle Strength & Benchmarks Matrix -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleBenchmarks">
+                        <i class="fa-solid fa-chart-line"></i> Calculated Strength Potential & Benchmarks
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subBenchmarks">
+                        Calculated natural strength ratios and maximum natural lean muscular limit based on your height and weight:
+                    </p>
+
+                    <div class="strength-matrix">
+                        <div class="strength-item">
+                            <div class="lift-name" id="liftSquat">Squat</div>
+                            <div class="lift-val" id="benchSquat">97 kg</div>
+                            <small style="color: var(--text-muted);">1.35x Bodyweight</small>
+                        </div>
+                        <div class="strength-item">
+                            <div class="lift-name" id="liftBench">Bench Press</div>
+                            <div class="lift-val" id="benchBench">72 kg</div>
+                            <small style="color: var(--text-muted);">1.0x Bodyweight</small>
+                        </div>
+                        <div class="strength-item">
+                            <div class="lift-name" id="liftDeadlift">Deadlift</div>
+                            <div class="lift-val" id="benchDeadlift">115 kg</div>
+                            <small style="color: var(--text-muted);">1.6x Bodyweight</small>
+                        </div>
+                        <div class="strength-item">
+                            <div class="lift-name" id="liftOhp">Overhead Press</div>
+                            <div class="lift-val" id="benchOhp">47 kg</div>
+                            <small style="color: var(--text-muted);">0.65x Bodyweight</small>
+                        </div>
+                        <div class="strength-item">
+                            <div class="lift-name" id="liftLean">Lean Mass Limit</div>
+                            <div class="lift-val" id="maxLeanMass" style="color: var(--primary);">79 kg</div>
+                            <small style="color: var(--text-muted);">Max Natural Mass</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. 6-Day Detailed Workout Schedule (Mon - Sat, Sunday Rest) -->
+                <div class="glass-panel workout-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                        <h3 class="card-title" id="titleWorkoutSection" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                            <i class="fa-solid fa-dumbbell" style="color: var(--primary);"></i> 6-Day Detailed Workout Routine (Mon - Sat)
+                        </h3>
+                        <div class="workout-day-badge" id="workoutSplitBadge">
+                            <i class="fa-solid fa-rotate"></i> Push / Pull / Legs Split
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subWorkoutSection">
+                        Work out hard Monday through Saturday. Sunday is strictly dedicated to biological rest, muscular tissue repair, and nervous system recovery.
+                    </p>
+
+                    <!-- Days Navigation Tabs for Workout -->
+                    <div class="days-tab-nav" id="workoutDaysTabNav" style="margin-top: 14px;">
+                        <button type="button" class="day-tab-btn active" data-wday="mon">Monday (Chest & Tri)</button>
+                        <button type="button" class="day-tab-btn" data-wday="tue">Tuesday (Back & Bi)</button>
+                        <button type="button" class="day-tab-btn" data-wday="wed">Wednesday (Legs & Abs)</button>
+                        <button type="button" class="day-tab-btn" data-wday="thu">Thursday (Shoulders)</button>
+                        <button type="button" class="day-tab-btn" data-wday="fri">Friday (Back & Arms)</button>
+                        <button type="button" class="day-tab-btn" data-wday="sat">Saturday (Legs & Conditioning)</button>
+                        <button type="button" class="day-tab-btn" data-wday="sun" style="border-color: var(--accent-orange); color: var(--accent-orange);">Sunday (Rest Day)</button>
+                    </div>
+
+                    <!-- Exercises List for selected workout day -->
+                    <div class="exercise-list" id="exerciseListContainer">
+                        <!-- Populated dynamically by WorkoutRoutine.js -->
+                    </div>
+                </div>
+
+                <!-- 8. 7-Day Personalized Meal Schedule -->
+                <div class="glass-panel meal-plan-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                        <h3 class="card-title" id="titleWeeklyPlan" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                            <i class="fa-solid fa-calendar-days"></i> 7-Day Personalized Meal Schedule
+                        </h3>
+                        <div style="font-size: 0.85rem; color: var(--primary); font-weight: 600;" id="subWeeklyPlan">
+                            <i class="fa-solid fa-utensils"></i> Culturally balanced nutrition options
+                        </div>
+                    </div>
+
+                    <div class="days-tab-nav" id="daysTabNav">
+                        <button type="button" class="day-tab-btn active" data-day="mon">Monday</button>
+                        <button type="button" class="day-tab-btn" data-day="tue">Tuesday</button>
+                        <button type="button" class="day-tab-btn" data-day="wed">Wednesday</button>
+                        <button type="button" class="day-tab-btn" data-day="thu">Thursday</button>
+                        <button type="button" class="day-tab-btn" data-day="fri">Friday</button>
+                        <button type="button" class="day-tab-btn" data-day="sat">Saturday</button>
+                        <button type="button" class="day-tab-btn" data-day="sun">Sunday</button>
+                    </div>
+
+                    <div class="meal-list" id="mealListContainer">
+                        <!-- Populated dynamically by MealPlan.js -->
+                    </div>
+                </div>
+
+                <!-- 9. Personalized Supplements Protocol (Take vs Avoid) -->
+                <div class="glass-panel macros-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 10px;">
+                        <h3 class="card-title" id="titleSupplementsSection" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                            <i class="fa-solid fa-capsules" style="color: var(--accent-orange);"></i> Personalized Supplements Protocol (Take vs Avoid)
+                        </h3>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="subSupplementsSection">
+                        Scientifically proven supplements tailored to your goal vs dangerous, uncertified, or wasteful supplements to strictly avoid.
+                    </p>
+
+                    <div class="supplements-container" id="supplementsContainer">
+                        <!-- Populated dynamically by SupplementsGuide.js -->
+                    </div>
+                </div>
+
+                <!-- 10. Dermatologist Gym Skin & Towel Hygiene Protocol -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleSkinSection">
+                        <i class="fa-solid fa-shield-virus" style="color: var(--accent-cyan);"></i> Dermatologist Gym Skin & Towel Hygiene Protocol
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;" id="subSkinSection">
+                        Prevent Fungal Ringworm, Folliculitis, Gym Back Acne, and Staph with strict clinical hygiene rules. Protect your skin completely!
+                    </p>
+
+                    <!-- Two-Towel Rule Callout Banner -->
+                    <div class="two-towel-banner">
+                        <div class="two-towel-icon">
+                            <i class="fa-solid fa-rug"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 1.1rem; color: var(--accent-cyan); margin-bottom: 4px;" id="bannerTowelTitle">
+                                The Two-Towel Rule: Never Mix Machine and Face Towels
+                            </h4>
+                            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.45;" id="bannerTowelDesc">
+                                Always bring TWO separate towels to the gym: <strong>Towel #1 (Bench/Machine)</strong> strictly spread over equipment to avoid touching public bacteria, and <strong>Towel #2 (Personal Face)</strong> strictly for blotting face sweat. Wash both at 60°C after every gym session!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Skin Hygiene Rules Grid -->
+                    <div class="skin-rules-grid" id="skinRulesGrid">
+                        <!-- Populated dynamically by SkinHygiene.js -->
+                    </div>
+
+                    <!-- Prevented Infections Grid -->
+                    <div style="margin-top: 24px;">
+                        <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;" id="titleInfectionsPrevented">
+                            <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Common Gym Skin Infections Prevented by this Protocol:
+                        </h4>
+                        <div class="infections-grid" id="infectionsGrid">
+                            <!-- Populated dynamically by SkinHygiene.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Interactive Daily Hydration Tracker -->
+                <div class="glass-panel water-card">
+                    <div class="water-header">
+                        <h3 class="card-title" id="titleWaterTracker" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                            <i class="fa-solid fa-droplet" style="color: var(--accent-cyan);"></i> Interactive Daily Hydration Tracker
+                        </h3>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);" id="subWaterTracker">Click glasses as you drink (250ml each)</span>
+                    </div>
+
+                    <div class="water-glasses-grid" id="waterGlassesGrid">
+                        <!-- Glasses generated dynamically -->
+                    </div>
+
+                    <div class="water-info-bar">
+                        <span id="waterStatusText">Completed: 0 / 13 glasses (0%)</span>
+                        <span style="color: var(--accent-cyan);" id="waterTipText"><i class="fa-solid fa-circle-info"></i> Proper hydration prevents muscle cramps and maximizes lifting power output.</span>
+                    </div>
+                </div>
+
+                <!-- 12. Body Changes Journal & Progress Notes Log -->
+                <div class="glass-panel macros-card">
+                    <h3 class="card-title" id="titleJournalSection">
+                        <i class="fa-solid fa-book-bookmark" style="color: var(--primary);"></i> Body Changes Journal & Progress Notes Log
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;" id="subJournalSection">
+                        Record your ongoing bodily changes, weight shifts, waist measurements, and notes to track personal evolution over time.
+                    </p>
+
+                    <form id="journalForm">
+                        <div class="journal-input-grid">
+                            <div>
+                                <label class="form-label">Date</label>
+                                <input type="date" id="logDate" class="form-control" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Weight (kg)</label>
+                                <input type="number" id="logWeight" class="form-control" step="0.1" value="72.0" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Waist (in)</label>
+                                <input type="number" id="logWaist" class="form-control" step="0.5" value="32.0">
+                            </div>
+                            <div>
+                                <label class="form-label">Energy & Body Changes Notes</label>
+                                <input type="text" id="logNotes" class="form-control" placeholder="e.g. Muscle pump felt stronger in bench, feeling lighter, good digestion" required>
+                            </div>
+                            <div>
+                                <input type="hidden" id="logEnergy" value="⚡⚡⚡⚡⚡">
+                                <button type="submit" class="btn-log-entry" id="btnLogEntry">
+                                    <i class="fa-solid fa-plus"></i> <span>Save Entry</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div style="overflow-x: auto; margin-top: 14px;">
+                        <table class="journal-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight</th>
+                                    <th>Waist</th>
+                                    <th>Energy</th>
+                                    <th>Bodily Changes Note</th>
+                                    <th style="text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="journalHistoryBody">
+                                <!-- Populated dynamically by BodyTracker.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 13. AI Clinical Fitness Doctor & User Opinion Board -->
+                <div class="glass-panel doctor-widget-card" id="doctorConsultationCard">
+                    <div class="doctor-header">
+                        <div class="doctor-avatar-wrap">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <div class="doctor-online-pulse"></div>
+                        </div>
+                        <div class="doctor-info">
+                            <h4 id="doctorNameTitle">Dr. FitCore MD - Sports Medicine & Nutrition</h4>
+                            <span id="doctorSpecialtySub">Evidence-Based Clinical Guidance for Workouts, Diet, Joint Health & Skin Care</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Doubt Prompts Scrollable Bar -->
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;" id="quickPromptLabel">
+                        Quick Medical Questions (Click to Ask):
+                    </div>
+                    <div class="quick-questions-scroll" id="quickQuestionsScroll">
+                        <!-- Populated dynamically by DoctorConsultant.js -->
+                    </div>
+
+                    <!-- Chat History Window -->
+                    <div class="chat-window" id="doctorChatWindow">
+                        <div class="chat-bubble doctor" id="doctorWelcomeBubble">
+                            🩺 <strong>Hello! I am Dr. FitCore MD, your Sports Physician & Clinical Nutrition Consultant.</strong><br>
+                            Feel free to ask me any doubt regarding your workout schedule, joint pain (e.g. knee ache in squats), skin infections, creatine dosage, or pre/post workout meals. How can I assist you today?
+                        </div>
+                    </div>
+
+                    <!-- Input Row -->
+                    <form id="doctorChatForm" class="chat-input-row">
+                        <input type="text" id="doctorInputText" class="chat-input" placeholder="Type your fitness, diet, pain, or supplement doubt here (e.g. Is creatine safe?)..." required>
+                        <button type="submit" class="btn-ask" id="btnDoctorAsk">
+                            <i class="fa-solid fa-paper-plane"></i> <span id="labelAskDoctor">Ask Doctor</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Action Footer Buttons: C++ Code Viewer & PDF Print -->
+                <div class="action-buttons-row">
+                    <button type="button" class="btn-outline" id="btnOpenCpp">
+                        <i class="fa-solid fa-code"></i> View C++ Core Engine
+                    </button>
+                    <button type="button" class="btn-outline" id="btnPrintPlan" style="border-color: var(--primary); color: var(--primary);">
+                        <i class="fa-solid fa-print"></i> Print / Save PDF Plan
+                    </button>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- C++ Engine Code Viewer Modal -->
+    <div class="modal-overlay" id="modalCpp">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-microchip" style="color: var(--primary);"></i>
+                    <span>C++ Core Diet & Strength Calculation Engine (diet_engine.cpp)</span>
+                </div>
+                <button type="button" class="btn-close" id="btnCloseCpp">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">
+                    All formulas in this application are implemented in a high-performance C++17 engine. You can compile and run this native C++ code directly:
+                </p>
+                <div style="margin-bottom: 12px; font-size: 0.82rem; color: var(--accent-cyan); font-family: var(--font-mono);">
+                    <strong>Compilation Command:</strong> <code>g++ -std=c++17 -O3 diet_engine.cpp -o diet_engine.exe</code>
+                </div>
+                <pre class="code-container"><code>/**
+ * Antigravity C++ Diet & Nutrition Calculation Engine
+ * Standard: C++17 / C++20
+ * Implements Mifflin-St Jeor, TDEE, Hydration & Progressive Overload Formulas
+ */
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+struct UserProfile {
+    std::string name = "Athlete";
+    double weightKg = 72.0;
+    double heightCm = 175.0;
+    int age = 24;
+    bool isMale = true;
+};
+
+// Basal Metabolic Rate (Mifflin-St Jeor)
+double calculateBMR(const UserProfile& u) {
+    if (u.isMale) {
+        return (10.0 * u.weightKg) + (6.25 * u.heightCm) - (5.0 * u.age) + 5.0;
+    } else {
+        return (10.0 * u.weightKg) + (6.25 * u.heightCm) - (5.0 * u.age) - 161.0;
+    }
+}
+
+// Hydration Formula (35ml / kg + workout sweat allowance 0.8L)
+double calculateWaterIntake(double weightKg) {
+    return (weightKg * 0.035) + 0.8; // Liters
+}
+
+// Calorie Surplus for Hypertrophy (+400 kcal)
+double calculateTargetCalories(double tdee) {
+    return tdee + 400.0;
+}
+
+// Daily Protein: 2.0g per kg bodyweight
+double calculateProtein(double weightKg) {
+    return weightKg * 2.0; // grams
+}
+</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>FitCore Pro AI &copy; 2026. Built with modern <strong>HTML5</strong>, <strong>CSS3 Glassmorphism</strong>, <strong>Vanilla JavaScript</strong>, and <strong>C++ Core Engine</strong>.</p>
+            <p style="margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">
+                Consult with a qualified medical professional or certified trainer before beginning any strenuous lifting or extreme dietary regimen.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS LOAD ORDER -->
+    <script src="js/i18n.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/foodGuidelines.js"></script>
+    <script src="js/sleepWorkAssessment.js"></script>
+    <script src="js/bodyTracker.js"></script>
+    <script src="js/doctorConsultant.js"></script>
+    <script src="js/workoutRoutine.js"></script>
+    <script src="js/mealPlan.js"></script>
+    <script src="js/workoutTiming.js"></script>
+    <script src="js/supplementsGuide.js"></script>
+    <script src="js/skinHygiene.js"></script>
+    <script src="js/bodyInspection.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "fitcore-ai-pro",
+  "version": "1.0.0",
+  "description": "FitCore AI Pro - Scientific Gym Diet & Hypertrophy Planner built with HTML5, CSS3 Glassmorphism, Vanilla JS, and C++ Core Engine",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "keywords": [
+    "gym",
+    "fitness",
+    "diet-planner",
+    "hypertrophy",
+    "body-recomposition",
+    "malayalam",
+    "i18n",
+    "glassmorphism",
+    "cpp"
+  ],
+  "author": "RISHIN",
+  "license": "MIT"
+}

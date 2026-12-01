@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/diet-planner/index.html" },
+    { "source": "/css/(.*)", "destination": "/diet-planner/css/$1" },
+    { "source": "/js/(.*)", "destination": "/diet-planner/js/$1" },
+    { "source": "/diet_engine.cpp", "destination": "/diet-planner/diet_engine.cpp" },
+    { "source": "/diet-planner", "destination": "/diet-planner/index.html" },
+    { "source": "/diet-planner/(.*)", "destination": "/diet-planner/$1" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
