@@ -1,0 +1,19 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build & Executables
+*.exe
+*.o
+*.obj
+*.out
+
+# Vercel
+.vercel
+
+# Node / Package managers (if any)
+node_modules/
+package-lock.json
+
+# Local / temporary logs
+*.log
